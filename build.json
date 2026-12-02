@@ -1,0 +1,21 @@
+{
+  "AppName": "Jigsaw Catalogue",
+  "EntryScript": "src\\Jigsaw-Catalogue.ps1",
+  "Icon": "assets\\Jigsaw-Catalogue.ico",
+  "Side": "Home",
+  "Description": "PowerShell/WPF tool for cataloguing a jigsaw puzzle collection",
+  "RequireAdmin": false,
+  "Release": {
+    "Files": {
+      "Jigsaw-Catalogue.ps1": "src\\Jigsaw-Catalogue.ps1",
+      "New-JigsawCatalogueShortcut.ps1": "src\\New-JigsawCatalogueShortcut.ps1",
+      "Jigsaw Catalogue.cmd": "release\\Jigsaw Catalogue.cmd",
+      "assets\\Jigsaw-Catalogue.ico": "assets\\Jigsaw-Catalogue.ico",
+      "assets\\Jigsaw-Catalogue.png": "assets\\Jigsaw-Catalogue.png",
+      "README.md": "README.md",
+      "CHANGELOG.md": "CHANGELOG.md",
+      "LICENSE": "LICENSE"
+    },
+    "Shortcut": "New-JigsawCatalogueShortcut.ps1"
+  }
+}

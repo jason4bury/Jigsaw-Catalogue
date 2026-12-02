@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with versions numbered
+`<major>.<minor>` and a two-digit minor (v1.00, v1.01 ... v1.10) to match the release folder names.
+
+## [Unreleased]
+
+## [1.00] - 2026-12-02
+First release.
+
+### Added
+- A catalogue of jigsaws with a picture of each box (dragged in, chosen or pasted), name, maker, pieces, where it's kept and notes, shown as pictures or a list.
+- Done (with the date), lent out (to whom, and back home) and a wish list (with Got it).
+- Tabs for My jigsaws, Not done yet, Done, Lent out, Wish list and All, with counts; find with Clear, maker filter and five sorts.
+- Pick one for me: a random jigsaw at home that hasn't been done.
+- Import from an Access database (including pictures stored inside it), an Excel workbook or a CSV file, with the columns worked out from the headings, a preview before anything is added and jigsaws already there skipped.
+- Export to a CSV spreadsheet or a single web page with pictures.
+- Backup to one zip and put a backup back (the catalogue as it was is saved first).
+- Remembers the window's size and place; light and dark looks (or follow Windows), Help and an About box.
