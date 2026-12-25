@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Jigsaw Catalogue v<version>".
 $script:AppName     = 'Jigsaw Catalogue'
-$script:AppVersion  = '1.02'
+$script:AppVersion  = '1.03'
 $script:Description = 'PowerShell/WPF tool for cataloguing a jigsaw puzzle collection'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Jigsaw-Catalogue'
@@ -726,11 +726,12 @@ WHAT IT DOES
 Jigsaw Catalogue keeps a list of a jigsaw puzzle collection: a picture of each box, who made it, how many pieces, where it's kept, whether it's been done (and when), who it's lent to, and a wish list of ones you haven't got yet.
 
 ADDING JIGSAWS
-Add jigsaw (or Ctrl+N) opens a form: the name, the maker, the number of pieces (500, 1000, 1500 and 2000 are a click away; type anything else, such as 2 x 1000), where it's kept and any notes. The arrow beside Maker and Where kept lists the ones you've used before. The x inside a box empties it.
+Add jigsaw (or Ctrl+N) opens a form: the name, the maker, the number of pieces (500, 1000, 1500 and 2000 are a click away; type anything else, such as 2 x 1000), where it's kept and any notes. The arrow beside Maker and Where kept lists the ones you've used before. The x inside a box empties it. While the catalogue is empty, Add a jigsaw in the list does the same.
+Tick Not got yet: it's on the wish list for a jigsaw you'd like but haven't got. Tick Done on for one that's been done and type the date (Today puts in today's date).
 Picture: Choose picture... picks a photo or a picture of the box, Paste uses a picture you've copied (from a web page, say), and you can also drag a picture file onto the picture space. Remove picture takes it off. Pictures are copied into the catalogue (made smaller if they're very big), so the original can be moved or deleted.
 
 IMPORTING A LIST YOU ALREADY HAVE
-Import... reads an Access database (.accdb or .mdb), an Excel workbook (.xlsx or .xls) or a CSV file. It works out which column is which from the headings (such as Name, Manufacturer, No of Pieces, Location, Lent Out, Comments and Photo) and shows what it found before anything is added.
+Import... reads an Access database (.accdb or .mdb), an Excel workbook (.xlsx or .xls) or a CSV file. It works out which column is which from the headings (such as Name, Manufacturer, No of Pieces, Location, Lent Out, Comments and Photo) and shows what it found before anything is added. While the catalogue is empty, Import a list... in the list does the same.
 Pictures: when the list names a picture file, it's looked for in the folder you pick (a Pictures folder beside the list is picked for you). Pictures stored inside an Access database are taken out of it too. A jigsaw with no picture named is matched with a picture file of the same name.
 A Location of "Not got" (or "wish list") puts that jigsaw on the wish list. Jigsaws already in the catalogue (the same name and maker) are skipped, so importing the same list twice doesn't add them twice.
 Reading Access and Excel files needs Microsoft's Access Database Engine, which comes with Microsoft Office (or free from Microsoft). CSV files always work.
