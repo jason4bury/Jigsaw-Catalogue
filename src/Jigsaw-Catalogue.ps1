@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Jigsaw Catalogue v<version>".
 $script:AppName     = 'Jigsaw Catalogue'
-$script:AppVersion  = '1.04'
+$script:AppVersion  = '1.05'
 $script:Description = 'PowerShell/WPF tool for cataloguing a jigsaw puzzle collection'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Jigsaw-Catalogue'
@@ -287,10 +287,10 @@ function Test-DarkLook {
 }
 $script:Dark = Test-DarkLook
 $script:Palette = if ($script:Dark) {
-    @{ Page = '#121715'; Card = '#1A211E'; Line = '#2C3833'; Ink = '#E5ECE8'; Soft = '#98A8A0'; Accent = '#4FA37A'; AccentInk = '#FFFFFF'
+    @{ Page = '#121715'; Card = '#1A211E'; Line = '#2C3833'; ScrollThumb = '#2C3833'; Ink = '#E5ECE8'; Soft = '#98A8A0'; Accent = '#4FA37A'; AccentInk = '#FFFFFF'
        Field = '#101513'; Hover = '#222C28'; Select = '#1F3B2F'; Good = '#4CC38A'; Warn = '#E8A93E'; Bad = '#F07178'; Gold = '#7FB2E5'; Band = '#161D1A' }
 } else {
-    @{ Page = '#F3F6F4'; Card = '#FFFFFF'; Line = '#D6DFDA'; Ink = '#1A2420'; Soft = '#56665E'; Accent = '#2E6B4F'; AccentInk = '#FFFFFF'
+    @{ Page = '#F3F6F4'; Card = '#FFFFFF'; Line = '#D6DFDA'; ScrollThumb = '#839089'; Ink = '#1A2420'; Soft = '#56665E'; Accent = '#2E6B4F'; AccentInk = '#FFFFFF'
        Field = '#FFFFFF'; Hover = '#ECF4EF'; Select = '#D5E8DD'; Good = '#1E8A57'; Warn = '#9A5B00'; Bad = '#B3261E'; Gold = '#1F68A8'; Band = '#E8EFEB' }
 }
 $script:BrushConv = New-Object Windows.Media.BrushConverter
@@ -366,7 +366,7 @@ $script:Styles = @'
     </Style>
     <Style x:Key="BuThumb" TargetType="Thumb">
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb">
-        <Border x:Name="T" CornerRadius="4" Background="{Line}"/>
+        <Border x:Name="T" CornerRadius="4" Background="{ScrollThumb}"/>
         <ControlTemplate.Triggers>
           <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="T" Property="Background" Value="{Soft}"/></Trigger>
           <Trigger Property="IsDragging" Value="True"><Setter TargetName="T" Property="Background" Value="{Accent}"/></Trigger>
