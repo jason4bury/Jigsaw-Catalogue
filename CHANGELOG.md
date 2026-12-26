@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.04] - 2026-12-26
+
+### Fixed
+- If Access import isn't available on this PC, or a jigsaw's picture can't go into the web page, the app now writes a line about it in its log instead of saying nothing. Everything else carries on as before.
+
 ## [1.03] - 2026-12-25
 
 ### Changed

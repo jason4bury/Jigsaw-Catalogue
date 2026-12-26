@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Jigsaw Catalogue v<version>".
 $script:AppName     = 'Jigsaw Catalogue'
-$script:AppVersion  = '1.03'
+$script:AppVersion  = '1.04'
 $script:Description = 'PowerShell/WPF tool for cataloguing a jigsaw puzzle collection'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Jigsaw-Catalogue'
@@ -280,7 +280,7 @@ function Test-DarkLook {
         'Dark' { return $true }
         'System' {
             try { return ([int](Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 0) }
-            catch { return $false }
+            catch { return $false }  # no Windows look setting saved: use the light look
         }
         default { return $false }
     }
@@ -841,7 +841,7 @@ public class Jigsaw : INotifyPropertyChanged {
             try {
                 BitmapDecoder d = BitmapDecoder.Create(new MemoryStream(bytes), BitmapCreateOptions.DelayCreation | BitmapCreateOptions.IgnoreColorProfile, BitmapCacheOption.None);
                 pw = d.Frames[0].PixelWidth;
-            } catch { }
+            } catch { /* size unknown: load it at full size */ }
             BitmapImage b = new BitmapImage();
             b.BeginInit();
             b.CacheOption = BitmapCacheOption.OnLoad;
@@ -1296,7 +1296,7 @@ function Read-DaoTable {
     <# The same from an Access database through DAO, which can also take pictures out of
        Attachment fields (saved in $TempDir). $null if DAO isn't there. #>
     param([string]$Path, [string]$Table, [string]$TempDir)
-    try { $engine = New-Object -ComObject 'DAO.DBEngine.120' } catch { return $null }
+    try { $engine = New-Object -ComObject 'DAO.DBEngine.120' } catch { Write-AppLog "Access (DAO) isn't available here: $($_.Exception.Message)"; return $null }
     $db = $null
     try {
         $db = $engine.OpenDatabase($Path, $false, $true)
@@ -1669,7 +1669,7 @@ function Get-HtmlThumb([JcCore.Jigsaw]$J) {
         $enc.Frames.Add([Windows.Media.Imaging.BitmapFrame]::Create($img))
         $ms = New-Object IO.MemoryStream; $enc.Save($ms)
         return 'data:image/jpeg;base64,' + [Convert]::ToBase64String($ms.ToArray())
-    } catch { return '' }
+    } catch { Write-AppLog "Couldn't make a picture for the web page from $($J.PicturePath): $($_.Exception.Message)"; return '' }
 }
 
 function Export-JigsawHtml {
