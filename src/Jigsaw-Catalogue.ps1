@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Jigsaw Catalogue v<version>".
 $script:AppName     = 'Jigsaw Catalogue'
-$script:AppVersion  = '1.05'
+$script:AppVersion  = '1.06'
 $script:Description = 'PowerShell/WPF tool for cataloguing a jigsaw puzzle collection'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Jigsaw-Catalogue'
@@ -722,64 +722,124 @@ function Show-About {
 #  Help
 # ---------------------------------------------------------------------------
 $script:HelpText = @'
-WHAT IT DOES
+=== Getting started
+## What it does
 Jigsaw Catalogue keeps a list of a jigsaw puzzle collection: a picture of each box, who made it, how many pieces, where it's kept, whether it's been done (and when), who it's lent to, and a wish list of ones you haven't got yet.
-
-ADDING JIGSAWS
+## Adding jigsaws
 Add jigsaw (or Ctrl+N) opens a form: the name, the maker, the number of pieces (500, 1000, 1500 and 2000 are a click away; type anything else, such as 2 x 1000), where it's kept and any notes. The arrow beside Maker and Where kept lists the ones you've used before. The x inside a box empties it. While the catalogue is empty, Add a jigsaw in the list does the same.
-Tick Not got yet: it's on the wish list for a jigsaw you'd like but haven't got. Tick Done on for one that's been done and type the date (Today puts in today's date).
-Picture: Choose picture... picks a photo or a picture of the box, Paste uses a picture you've copied (from a web page, say), and you can also drag a picture file onto the picture space. Remove picture takes it off. Pictures are copied into the catalogue (made smaller if they're very big), so the original can be moved or deleted.
+- Tick Not got yet: it's on the wish list for a jigsaw you'd like but haven't got.
+- Tick Done on for one that's been done and type the date (Today puts in today's date).
+## Pictures
+Choose picture... picks a photo or a picture of the box, Paste uses a picture you've copied (from a web page, say), and you can also drag a picture file onto the picture space. Remove picture takes it off. Pictures are copied into the catalogue (made smaller if they're very big), so the original can be moved or deleted.
 
-IMPORTING A LIST YOU ALREADY HAVE
+=== Your jigsaws
+## The list
+- The tabs show My jigsaws (everything you've got), Not done yet, Done, Lent out, the Wish list and All.
+- Find shows only the jigsaws with all the words you type (in the name, maker, pieces, where kept, notes or who it's lent to); Clear empties it.
+- Maker shows one maker's jigsaws.
+- Sort puts them in order of name, maker, pieces, when they were done or when they were added.
+- Pictures and List switch between a wall of pictures and a list.
+## Done, lent out and the wish list
+Pick a jigsaw to see it on the right.
+- Mark as done ticks it off with today's date (Edit... changes the date); Not done after all takes the tick away.
+- Lend... asks who it's going to; Back home brings it back.
+- Got it moves a jigsaw from the wish list into your collection.
+- Pick one for me chooses a jigsaw you haven't done yet (and haven't lent out) at random.
+- Remove takes a jigsaw out of the catalogue for good, with its picture.
+
+=== Importing
+## Importing a list you already have
 Import... reads an Access database (.accdb or .mdb), an Excel workbook (.xlsx or .xls) or a CSV file. It works out which column is which from the headings (such as Name, Manufacturer, No of Pieces, Location, Lent Out, Comments and Photo) and shows what it found before anything is added. While the catalogue is empty, Import a list... in the list does the same.
-Pictures: when the list names a picture file, it's looked for in the folder you pick (a Pictures folder beside the list is picked for you). Pictures stored inside an Access database are taken out of it too. A jigsaw with no picture named is matched with a picture file of the same name.
-A Location of "Not got" (or "wish list") puts that jigsaw on the wish list. Jigsaws already in the catalogue (the same name and maker) are skipped, so importing the same list twice doesn't add them twice.
+- Pictures: when the list names a picture file, it's looked for in the folder you pick (a Pictures folder beside the list is picked for you). Pictures stored inside an Access database are taken out of it too. A jigsaw with no picture named is matched with a picture file of the same name.
+- A Location of "Not got" (or "wish list") puts that jigsaw on the wish list.
+- Jigsaws already in the catalogue (the same name and maker) are skipped, so importing the same list twice doesn't add them twice.
 Reading Access and Excel files needs Microsoft's Access Database Engine, which comes with Microsoft Office (or free from Microsoft). CSV files always work.
 
-THE LIST
-The tabs show My jigsaws (everything you've got), Not done yet, Done, Lent out, the Wish list and All. Find shows only the jigsaws with all the words you type (in the name, maker, pieces, where kept, notes or who it's lent to); Clear empties it. Maker shows one maker's jigsaws. Sort puts them in order of name, maker, pieces, when they were done or when they were added. Pictures and List switch between a wall of pictures and a list.
-
-DONE, LENT OUT AND THE WISH LIST
-Pick a jigsaw to see it on the right. Mark as done ticks it off with today's date (Edit... changes the date); Not done after all takes the tick away. Lend... asks who it's going to; Back home brings it back. Got it moves a jigsaw from the wish list into your collection.
-Pick one for me chooses a jigsaw you haven't done yet (and haven't lent out) at random.
-Remove takes a jigsaw out of the catalogue for good, with its picture.
-
-EXPORTING AND PRINTING
+=== More
+## Exporting and printing
 Export... saves a spreadsheet (CSV, opens in Excel) or a web page with the pictures, to print or send to someone. When the list is narrowed down by a tab, Maker or Find, it asks whether to save just those or everything.
-
-BACKUPS
+## Backups
 Backup... saves the whole catalogue with its pictures as one zip file. Restore a backup puts one back; the catalogue as it was is saved first (in the Backups folder in the catalogue's folder), just in case.
-
-LOOK
+## Look
 The Look button switches between Light, Dark and the same as Windows, from the next start.
-
-WHERE YOUR CATALOGUE IS KEPT
+## Where your catalogue is kept
 Everything is kept in %APPDATA%\Jigsaw Catalogue on this PC: catalogue.json, the Pictures folder and the settings. About shows the full path.
 '@
 
 function Show-Help {
+    <# Help, one page per topic (buttons along the top). -Topic opens a page, such as More. #>
+    param([string]$Topic = 'Getting started', $Owner = $script:Window)
     $x = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Width="700" Height="640" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
-        FontFamily="Segoe UI" FontSize="13.5" Background="{Card}" Foreground="{Ink}">
+        Width="1100" Height="880" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14.5" Background="{Card}" Foreground="{Ink}">
   <Window.Resources>
 STYLES
   </Window.Resources>
-  <DockPanel Margin="22,18,22,16">
+  <DockPanel Margin="24,18,24,16">
+    <WrapPanel x:Name="HelpTabs" DockPanel.Dock="Top" Margin="0,0,0,14"/>
     <Button x:Name="HelpClose" DockPanel.Dock="Bottom" Content="Close" HorizontalAlignment="Right" MinWidth="80" Margin="0,14,0,0" IsCancel="True" IsDefault="True"/>
-    <ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock x:Name="HelpText" TextWrapping="Wrap" LineHeight="21" Margin="0,0,10,0"/></ScrollViewer>
+    <Border BorderBrush="{Line}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+      <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,14,0" MaxWidth="880" HorizontalAlignment="Left"/></ScrollViewer>
+    </Border>
   </DockPanel>
 </Window>
-'@
-    $w = New-XamlWindow $x.Replace('STYLES', $script:Styles) $script:Window
+'@.Replace('STYLES', $script:Styles)
+    $w = New-XamlWindow $x $Owner
     $w.Title = "$script:AppName Help"
-    $tb = $w.FindName('HelpText')
+    $pages = [ordered]@{}
+    $name = ''
     foreach ($line in ($script:HelpText -split "`r?`n")) {
-        if ($tb.Inlines.Count) { $tb.Inlines.Add((New-Object Windows.Documents.LineBreak)) }
-        $run = New-Object Windows.Documents.Run $line
-        if ($line -cmatch '^[A-Z][A-Z ,?]+$') { $run.FontWeight = 'SemiBold'; $run.Foreground = Get-Brush 'Accent' }
-        $tb.Inlines.Add($run)
+        if ($line -match '^=== (.+)$') { $name = $Matches[1]; $pages[$name] = New-Object System.Collections.Generic.List[string]; continue }
+        if ($name) { $pages[$name].Add($line) }
     }
+    $state = @{ Window = $w; Pages = $pages; Host = $w.FindName('HelpHost'); Scroll = $w.FindName('HelpScroll'); Tabs = $w.FindName('HelpTabs'); Buttons = @{} }
+    $state.Show = {
+        param($st, [string]$Page)
+        $hostPanel = $st.Host
+        $hostPanel.Children.Clear()
+        foreach ($k in $st.Buttons.Keys) {
+            $b = $st.Buttons[$k]
+            if ($k -eq $Page) { $b.Style = $st.Window.FindResource('Accent') } else { $b.ClearValue([Windows.FrameworkElement]::StyleProperty) }
+        }
+        $title = New-Object Windows.Controls.TextBlock
+        $title.Text = $Page; $title.FontSize = 22; $title.FontWeight = 'SemiBold'; $title.Margin = '0,0,0,4'
+        [void]$hostPanel.Children.Add($title)
+        foreach ($line in $st.Pages[$Page]) {
+            if (-not $line.Trim()) { continue }
+            $tb = New-Object Windows.Controls.TextBlock
+            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 22
+            if ($line -match '^## (.+)$') {
+                $tb.Text = $Matches[1]; $tb.FontWeight = 'SemiBold'; $tb.FontSize = 16; $tb.Foreground = Get-Brush 'Accent'; $tb.Margin = '0,16,0,6'
+                [void]$hostPanel.Children.Add($tb); continue
+            }
+            $mark = ''
+            if ($line -match '^(\d+)\. (.+)$') { $mark = "$($Matches[1])."; $line = $Matches[2] }
+            elseif ($line -match '^- (.+)$') { $mark = [string][char]0x2022; $line = $Matches[1] }
+            if ($mark) {
+                $row = New-Object Windows.Controls.DockPanel
+                $row.Margin = '6,2,0,4'
+                $m = New-Object Windows.Controls.TextBlock
+                $m.Text = $mark; $m.Width = 26; $m.Foreground = Get-Brush 'Accent'; $m.FontWeight = 'SemiBold'; $m.LineHeight = 22
+                [Windows.Controls.DockPanel]::SetDock($m, 'Left')
+                $tb.Text = $line
+                [void]$row.Children.Add($m); [void]$row.Children.Add($tb)
+                [void]$hostPanel.Children.Add($row); continue
+            }
+            $tb.Text = $line; $tb.Margin = '0,0,0,6'
+            [void]$hostPanel.Children.Add($tb)
+        }
+        $st.Scroll.ScrollToTop()
+    }
+    foreach ($p in $pages.Keys) {
+        $b = New-Object Windows.Controls.Button
+        $b.Content = $p; $b.Margin = '0,0,8,8'; $b.MinWidth = 90; $b.Tag = @{ St = $state; Page = $p }
+        $b.Add_Click({ & $this.Tag.St.Show $this.Tag.St $this.Tag.Page })
+        $state.Buttons[$p] = $b
+        [void]$state.Tabs.Children.Add($b)
+    }
+    if (-not $pages.Contains($Topic)) { $Topic = @($pages.Keys)[0] }
+    & $state.Show $state $Topic
     $w.FindName('HelpClose').Add_Click({ [Windows.Window]::GetWindow($this).Close() })
     [void]$w.ShowDialog()
 }
